@@ -1,11 +1,16 @@
 package com.example.carins.web;
 
 import com.example.carins.model.Car;
+import com.example.carins.model.InsuranceClaim;
 import com.example.carins.service.CarService;
 import com.example.carins.web.dto.CarDto;
+import com.example.carins.web.dto.InsuranceClaimCreateRequest;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
+import java.net.URI;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -33,26 +38,20 @@ public class CarController {
         return ResponseEntity.ok(new InsuranceValidityResponse(carId, d.toString(), valid));
     }
 
-//    @PostMapping("/cars/{carId}/claims")
-//    public ResponseEntity<?> registerInsuranceClaim(@PathVariable Long carId,
-//                                                    RequestBody LocalDate claimDate,
-//                                                    )
-//
+    @PostMapping("/cars/{carId}/claims")
+    public ResponseEntity<?> registerInsuranceClaim(@PathVariable Long carId,
+                                                    @Valid @RequestBody InsuranceClaimCreateRequest request) {
 
+        InsuranceClaim claim = service.registerClaim(carId, request.getClaimDate(), request.getDescription(), request.getAmount());
 
+        URI location = ServletUriComponentsBuilder
+                .fromCurrentRequest()
+                .path("/{id}")
+                .buildAndExpand(claim.getId())
+                .toUri();
 
-
-
-
-
-
-
-
-
-
-
-
-
+        return ResponseEntity.created(location).body(claim);
+    }
 
 
     private CarDto toDto(Car c) {

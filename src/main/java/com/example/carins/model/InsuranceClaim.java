@@ -34,8 +34,7 @@ public class InsuranceClaim {
     @DecimalMin(value = "0.01", message = "Amount must be bigger that 0")
     private BigDecimal amount;
 
-    public InsuranceClaim(Long id, Car car, LocalDate claimDate, String description, BigDecimal amount) {
-        this.id = id;
+    public InsuranceClaim(Car car, LocalDate claimDate, String description, BigDecimal amount) {
         this.car = car;
         this.claimDate = claimDate;
         this.description = description;

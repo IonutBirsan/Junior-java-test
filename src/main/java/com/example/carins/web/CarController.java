@@ -5,6 +5,7 @@ import com.example.carins.model.InsuranceClaim;
 import com.example.carins.service.CarService;
 import com.example.carins.web.dto.CarDto;
 import com.example.carins.web.dto.InsuranceClaimCreateRequest;
+import com.example.carins.web.dto.InsuranceClaimResponse;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -50,7 +51,15 @@ public class CarController {
                 .buildAndExpand(claim.getId())
                 .toUri();
 
-        return ResponseEntity.created(location).body(claim);
+        InsuranceClaimResponse response = new InsuranceClaimResponse(
+                claim.getId(),
+                claim.getCar().getId(),
+                claim.getClaimDate(),
+                claim.getDescription(),
+                claim.getAmount()
+        );
+
+        return ResponseEntity.created(location).body(response);
     }
 
 

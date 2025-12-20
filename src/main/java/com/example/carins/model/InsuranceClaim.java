@@ -41,6 +41,9 @@ public class InsuranceClaim {
         this.amount = amount;
     }
 
+    public InsuranceClaim() {
+    }
+
     public Long getId() {
         return id;
     }

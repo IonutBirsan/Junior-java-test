@@ -4,6 +4,7 @@ import com.example.carins.model.Car;
 import com.example.carins.model.InsuranceClaim;
 import com.example.carins.service.CarService;
 import com.example.carins.web.dto.CarDto;
+import com.example.carins.web.dto.CarHistoryEventDto;
 import com.example.carins.web.dto.InsuranceClaimCreateRequest;
 import com.example.carins.web.dto.InsuranceClaimResponse;
 import jakarta.validation.Valid;
@@ -60,6 +61,14 @@ public class CarController {
         );
 
         return ResponseEntity.created(location).body(response);
+    }
+
+    @GetMapping("/cars/{carId}/history")
+    public ResponseEntity<?> getCarHistory(@PathVariable Long carId) {
+
+        List<CarHistoryEventDto> carHistoryEventDtos = service.getCarHistory(carId);
+
+        return ResponseEntity.ok(carHistoryEventDtos);
     }
 
 

@@ -38,8 +38,13 @@ public class CarService {
     }
 
     public boolean isInsuranceValid(Long carId, LocalDate date) {
-        if (carId == null || date == null) return false;
-        // TODO: optionally throw NotFound if car does not exist
+        if (carId == null || date == null) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "carId and date must be provided");
+        }
+
+        if (!carRepository.existsById(carId)) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Car not found");
+        }
         return policyRepository.existsActiveOnDate(carId, date);
     }
 

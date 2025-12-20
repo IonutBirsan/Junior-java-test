@@ -49,7 +49,7 @@ public class CarController {
             );
         }
         int insuranceYear = dateProcessed.getYear();
-        if(insuranceYear< 1950 || insuranceYear > 2026){
+        if (insuranceYear < 1950 || insuranceYear > 2026) {
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,
                     "Date must be between 1950-2026"

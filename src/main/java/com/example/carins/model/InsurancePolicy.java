@@ -21,7 +21,10 @@ public class InsurancePolicy {
 
     @NotNull(message = "endDate must be provided")
     @Column(nullable = false)
-    private LocalDate endDate; // nullable == open-ended
+    private LocalDate endDate;
+
+    @Column(nullable = false)
+    private boolean expirationLogged = false;
 
     public InsurancePolicy() {
     }
@@ -67,6 +70,14 @@ public class InsurancePolicy {
 
     public void setEndDate(LocalDate endDate) {
         this.endDate = endDate;
+    }
+
+    public boolean isExpirationLogged() {
+        return expirationLogged;
+    }
+
+    public void setExpirationLogged(boolean expirationLogged) {
+        this.expirationLogged = expirationLogged;
     }
 
     @AssertTrue(message = "End date must be after startDate")

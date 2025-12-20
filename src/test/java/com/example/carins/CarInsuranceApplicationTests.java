@@ -1,5 +1,6 @@
 package com.example.carins;
 
+import com.example.carins.model.InsurancePolicy;
 import com.example.carins.service.CarService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

@@ -1,6 +1,8 @@
 package com.example.carins.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.AssertTrue;
+import jakarta.validation.constraints.NotNull;
 
 import java.time.LocalDate;
 
@@ -16,7 +18,13 @@ public class InsurancePolicy {
 
     private String provider;
     private LocalDate startDate;
-    private LocalDate endDate; // nullable == open-ended
+
+    @NotNull(message = "endDate must be provided")
+    @Column(nullable = false)
+    private LocalDate endDate;
+
+    @Column(nullable = false)
+    private boolean expirationLogged = false;
 
     public InsurancePolicy() {
     }
@@ -62,5 +70,20 @@ public class InsurancePolicy {
 
     public void setEndDate(LocalDate endDate) {
         this.endDate = endDate;
+    }
+
+    public boolean isExpirationLogged() {
+        return expirationLogged;
+    }
+
+    public void setExpirationLogged(boolean expirationLogged) {
+        this.expirationLogged = expirationLogged;
+    }
+
+    @AssertTrue(message = "End date must be after startDate")
+    public boolean isEndDateAfterStart() {
+        return endDate != null
+                && startDate != null
+                && !endDate.isBefore(startDate);
     }
 }

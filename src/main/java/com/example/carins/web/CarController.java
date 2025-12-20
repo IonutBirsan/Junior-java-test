@@ -33,6 +33,28 @@ public class CarController {
         return ResponseEntity.ok(new InsuranceValidityResponse(carId, d.toString(), valid));
     }
 
+//    @PostMapping("/cars/{carId}/claims")
+//    public ResponseEntity<?> registerInsuranceClaim(@PathVariable Long carId,
+//                                                    RequestBody LocalDate claimDate,
+//                                                    )
+//
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     private CarDto toDto(Car c) {
         var o = c.getOwner();
         return new CarDto(c.getId(), c.getVin(), c.getMake(), c.getModel(), c.getYearOfManufacture(),
